@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Portfolio — Shrishti Lunia</title>
+  <!--
+      <div class="hero-wave" aria-hidden="true">
+    It's a dark theme with green accents. Short comments explain each block.
+  -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+    /* Root variables: colors, spacing, fonts */
+    :root{
+      --bg:#070a08; /* page background - very dark */
+      --surface:#0f1412; /* cards / surfaces */
+      --muted:#9aa599; /* secondary text */
+      --accent:#00e676; /* bright green accent */
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --max-width:1000px;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    
+    /* Page reset and layout */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:linear-gradient(180deg,var(--bg),#051006);
+      color:#e6efe8; -webkit-font-smoothing:antialiased;
+      line-height:1.5;padding:32px;display:flex;justify-content:center;
+    }
+
+    /* Container to center content */
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+    .brand{display:flex;align-items:center;gap:16px;font-size:18px}
+    .logo{width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,rgba(0,230,118,0.08),rgba(0,230,118,0.14));display:grid;place-items:center;color:var(--accent);font-weight:700}
+    .brand div{font-size:20px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-weight:600;font-size:15px}
+    nav a:hover{color:var(--accent)}
+
+    /* Hero section */
+    .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;background:var(--surface);padding:32px 30px 72px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(0,0,0,0.45);max-width:760px;margin:0 auto;position:relative;overflow:hidden}
+    .hero .intro{flex:none;position:relative;z-index:3}
+    /* wave sits exactly at bottom of the hero card and stays behind text */
+    .hero-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:48px;z-index:1;opacity:0.18;pointer-events:none;overflow:hidden}
+    .hero-wave svg{width:200%;height:100%;display:block;transform:translateX(-25%)}
+    .hero-wave path{fill:url(#heroGradient)}
+    @keyframes heroWaveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .hero-wave svg{animation:heroWaveMove 10s linear infinite}
+
+    /* footer wave removed */
+    h1{margin:0;font-size:34px;letter-spacing:0.02em;line-height:1.1;font-family:'Poppins',ui-sans-serif;font-weight:700;display:inline-block;background:linear-gradient(90deg, rgba(123,97,255,0.65) 0%, rgba(0,230,118,0.65) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    
+    p.lead{margin:10px 0;color:var(--muted);font-size:1.05rem;max-width:620px;font-family:'Inter',ui-sans-serif;font-weight:500}
+    .cta{display:inline-block;background:var(--accent);color:#022; padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;font-family:'Poppins',ui-sans-serif}
+    section h2{
+        display:block;
+        margin:0 auto 12px;
+        text-align:center;
+        font-family:'Poppins',ui-sans-serif;
+        font-weight:600;
+        letter-spacing:0.02em;
+        text-transform:uppercase;
+        /* subtle gradient text using same palette as the wave (lower alpha) */
+        background: linear-gradient(90deg, rgba(123,97,255,0.65) 0%, rgba(0,230,118,0.65) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+    }
+
+    /* Projects grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--glass);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    #about .card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+    #about .card p{max-width:720px;margin:0 auto}
+    #about .card > div{justify-content:center}
+    #education .card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;justify-items:center}
+    .two-col .col{background:transparent;padding:8px;text-align:center}
+    .two-col ul{list-style:none;margin:6px 0 0 0;padding:0;color:var(--muted);text-align:center}
+    .two-col li{margin-bottom:6px}
+    @media (max-width:640px){.two-col{grid-template-columns:1fr;gap:10px}}
+    .card h3{margin:6px 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Gallery styles: thumbnails and modal */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:18px;justify-items:stretch;align-items:start}
+    .gallery-grid img{display:block;width:100%;height:220px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,0.08);cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+    .gallery-grid img.bookmark{object-position:top}
+    .gallery-grid img.painting{object-position:center}
+    .gallery-desc{margin:0 0 18px;text-align:center;font-family:'Poppins',ui-sans-serif;font-weight:500;color:var(--muted);font-size:0.98rem;max-width:760px;margin-left:auto;margin-right:auto}
+    .gallery-grid img:hover,
+    .gallery-grid img:focus-visible{transform:scale(1.03);box-shadow:0 18px 32px rgba(0,0,0,0.28);outline:none}
+    .gallery-grid img:focus-visible{box-shadow:0 0 0 4px rgba(0,230,118,0.18)}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;padding:24px;z-index:60}
+    .modal.open{display:flex}
+    .modal img{max-width:90%;max-height:85%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.7)}
+
+    /* Contact */
+    .contact{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+    .card.contact{padding:18px 14px}
+    .thank-you{margin:0 0 12px;text-align:center;font-family:'Poppins',ui-sans-serif;font-weight:600;color:var(--muted);font-size:1.15rem;letter-spacing:0.03em}
+    .thank-you span{color:#ffffff;margin-left:4px}
+    /* decorative thin gradient line placed under the thank-you text */
+    .thank-line{height:4px;width:100vw;max-width:none;margin:10px 0 22px;border-radius:0;background:linear-gradient(90deg,#7B61FF 0%,#00E676 100%);box-shadow:none;opacity:0.18;position:relative;left:50%;transform:translateX(-50%)}
+    .social-link{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:rgba(0,230,118,0.12);color:var(--accent);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+    .social-link:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(0,0,0,0.18)}
+    .social-link svg{width:22px;height:22px;fill:currentColor}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .field{display:flex;flex-direction:column;gap:6px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:10px;border-radius:8px}
+    button{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:10px 14px;border-radius:10px;cursor:pointer}
+    button.primary{background:var(--accent);color:#042; border:none}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;font-family:'Poppins',ui-sans-serif;font-weight:600;position:relative;z-index:2}
+
+    /* Small screens */
+    @media (max-width:640px){body{padding:18px} .hero{flex-direction:column;align-items:flex-start} nav a{margin-left:12px;font-size:14px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header with name and simple nav -->
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img src="images/profile.jpg" alt="Shrishti Lunia" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+        </div>
+        <div>
+          <div style="font-weight:800">Shrishti Lunia</div>
+          <div style="font-size:14px;color:var(--muted);margin-top:4px">Kolkata, BMS Graduate</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero: quick intro and call-to-action -->
+    <section class="hero" id="hero">
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="heroGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+              <stop offset="0%" stop-color="#7B61FF" />
+              <stop offset="100%" stop-color="#00E676" />
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M0,50 C150,120 350,-30 600,50 C850,130 1050,-20 1200,50 L1200,120 L0,120 Z"></path>
+            <g transform="translate(1200,0)">
+              <path d="M0,50 C150,120 350,-30 600,50 C850,130 1050,-20 1200,50 L1200,120 L0,120 Z"></path>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="intro">
+        <h1>Hi, I'm Shrishti!</h1>
+        <p class="lead">I read, dance and paint. I'm pleasant to be with till before I'm hungry.</p>
+      </div>
+    </section>
+
+
+    <!-- Photo gallery: thumbnails open a modal. Paste this after the Projects section -->
+    <section id="gallery" style="margin-top:20px">
+      <h2 style="margin:0 0 8px;text-align:center">My Gallery</h2>
+      <p class="gallery-desc">i'm not big on words, so here is a mini gallery that sums me up..</p>
+      <div class="card">
+        <div class="gallery-grid">
+          <img src="images/salad.jpg" alt="Fresh salad on a plate">
+          <img src="images/cat.jpg" alt="Close-up of a cat">
+          <img src="images/bookmark.jpg" alt="Book with a bookmark and scenery" class="bookmark">
+          <img src="images/painting.jpg" alt="Landscape painting on a canvas" class="painting">
+          <img src="images/river-walk.jpg" alt="Person standing by a river">
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal for gallery images -->
+    <div id="galleryModal" class="modal" aria-hidden="true">
+      <img id="galleryModalImg" src="" alt="">
+    </div>
+
+    <!-- About section: brief bio and skills -->
+    <section id="about" style="margin-top:20px">
+      <h2 style="margin:0 0 8px">About me</h2>
+      <div class="card">
+        <p style="margin:0 0 8px">I'm from Kolkata.</p>
+        <p style="margin:0 0 8px">I hold a bachelor's degree in Management Studies with a specialization in finance from St. Xavier's College, Kolkata.</p>
+        <p style="margin:0">After a rewarding year working at our family business, I’m here to learn from a larger-scale mindset and grow further.</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" style="margin-top:20px">
+      <h2 style="margin:0 0 8px">Education</h2>
+      <div class="card">
+        <h3 style="margin:6px 0 4px">Schooling</h3>
+        <p style="margin:0 0 10px">Mahadevi Birla World Academy, Kolkata (Commerce)</p>
+        <h3 style="margin:6px 0 4px">Graduation</h3>
+        <p style="margin:0">St. Xavier's College, Kolkata (BMS, Finance)</p>
+        <p style="margin:0">Served as Head of Planning for the Management Society.</p>
+      </div>
+    </section>
+
+    <!-- Contact: social links only -->
+    <!-- Skills & Interests -->
+    <section id="skills" style="margin-top:20px">
+      <h2 style="margin:0 0 8px;text-align:center">Skills & Interests</h2>
+      <div class="card">
+        <div class="two-col">
+          <div class="col">
+            <h3 style="margin:6px 0 4px">Skills</h3>
+            <ul>
+              <li>Canva</li>
+              <li>Excel</li>
+              <li>PowerPoint</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3 style="margin:6px 0 4px">Interests</h3>
+            <ul>
+              <li>Reading</li>
+              <li>Dancing</li>
+              <li>Travel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:20px">
+      <h2 style="margin:0 0 8px">Find me on</h2>
+      <div class="card contact">
+        <div style="display:flex;gap:12px;justify-content:center;min-width:100%">
+          <a href="https://in.linkedin.com/in/shrishti-lunia-41aa7b187" target="_blank" rel="noreferrer" class="social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8.5h5V24H0V8.5zm7.5 0h4.75v2.17h.07c.66-1.25 2.27-2.57 4.67-2.57 5 0 5.92 3.29 5.92 7.56V24h-4.99v-7.97c0-1.9-.04-4.35-2.65-4.35-2.65 0-3.05 2.06-3.05 4.2V24H7.5V8.5z"/></svg>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+          <a href="https://www.instagram.com/_lunachicc_/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noreferrer" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.584.012 4.847.07 1.17.055 1.966.25 2.427.419a4.92 4.92 0 0 1 1.79 1.16 4.92 4.92 0 0 1 1.16 1.79c.17.46.365 1.257.42 2.427.058 1.263.07 1.646.07 4.846s-.012 3.583-.07 4.846c-.055 1.17-.25 1.967-.42 2.427a4.92 4.92 0 0 1-1.16 1.79 4.92 4.92 0 0 1-1.79 1.16c-.46.17-1.257.365-2.427.42-1.263.058-1.646.07-4.846.07s-3.583-.012-4.846-.07c-1.17-.055-1.967-.25-2.427-.42a4.92 4.92 0 0 1-1.79-1.16 4.92 4.92 0 0 1-1.16-1.79c-.17-.46-.365-1.257-.42-2.427C2.212 15.583 2.2 15.2 2.2 12s.012-3.583.07-4.846c.055-1.17.25-1.967.42-2.427A4.92 4.92 0 0 1 3.85 3 4.92 4.92 0 0 1 5.64 1.84c.46-.17 1.257-.365 2.427-.42C8.417 1.212 8.8 1.2 12 1.2zm0 1.8c-3.14 0-3.513.012-4.748.07-1.01.044-1.558.21-1.92.35-.47.18-.8.4-1.155.755-.355.355-.575.685-.755 1.155-.14.36-.305.91-.35 1.92-.058 1.235-.07 1.608-.07 4.748s.012 3.513.07 4.748c.044 1.01.21 1.56.35 1.92.18.47.4.8.755 1.155.355.355.685.575 1.155.755.36.14.91.305 1.92.35 1.235.058 1.608.07 4.748.07s3.513-.012 4.748-.07c1.01-.044 1.56-.21 1.92-.35.47-.18.8-.4 1.155-.755.355-.355.575-.685.755-1.155.14-.36.305-.91.35-1.92.058-1.235.07-1.608.07-4.748s-.012-3.513-.07-4.748c-.044-1.01-.21-1.56-.35-1.92a3.08 3.08 0 0 0-.755-1.155 3.08 3.08 0 0 0-1.155-.755c-.36-.14-.91-.305-1.92-.35C15.513 3.012 15.14 3 12 3zm0 3.15a5.85 5.85 0 1 1 0 11.7 5.85 5.85 0 0 1 0-11.7zm0 1.8a4.05 4.05 0 1 0 0 8.1 4.05 4.05 0 0 0 0-8.1zm5.1-1.95a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7z"/></svg>
+            <span class="sr-only">Instagram</span>
+          </a>
+        </div>
+      </div>
+      <p class="thank-you">Thank you! <span>♥</span></p>
+      <div class="thank-line" aria-hidden="true"></div>
+    </section>
+
+    
+    <footer>
+      <div>© <span id="year"></span> Shrishti'sPersonalPortfolio — Built with a single HTML file.</div>
+    </footer>
+  </div>
+
+  <!-- JavaScript is inline below. Short comments explain behavior. -->
+  <script>
+    // Fill current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for internal nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const target = a.getAttribute('href');
+        if(target.length>1){
+          e.preventDefault();
+          document.querySelector(target).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+
+    // Optional theme toggle: toggles a light-ish palette for variety
+    const toggle = document.getElementById('themeToggle');
+    let light = false;
+    if(toggle){
+      toggle.addEventListener('click', ()=>{
+        light = !light;
+        if(light){
+          document.documentElement.style.setProperty('--bg','#f5f7f6');
+          document.documentElement.style.setProperty('--surface','#ffffff');
+          document.documentElement.style.setProperty('--muted','#41534a');
+          document.documentElement.style.setProperty('--accent','#006b2e');
+          document.documentElement.style.setProperty('color','#07110b');
+        }else{
+          document.documentElement.style.setProperty('--bg','#070a08');
+          document.documentElement.style.setProperty('--surface','#0f1412');
+          document.documentElement.style.setProperty('--muted','#9aa599');
+          document.documentElement.style.setProperty('--accent','#00e676');
+          document.documentElement.style.removeProperty('color');
+        }
+      });
+    }
+
+    // Gallery modal behavior: click a thumbnail to open, click modal or press Esc to close
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('galleryModalImg');
+    document.querySelectorAll('.gallery-grid img').forEach(img=>{
+      img.addEventListener('click', ()=>{
+        modalImg.src = img.src;
+        modal.setAttribute('aria-hidden','false');
+        modal.classList.add('open');
+      });
+    });
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); modalImg.src = ''; }
+    modal.addEventListener('click', closeModal);
+    window.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+  </script>
+</body>
+</html>
